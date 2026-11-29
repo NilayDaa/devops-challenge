@@ -56,7 +56,7 @@ iptables -A DOCKER-USER \
   -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
 
 iptables -A DOCKER-USER \
-  -i "$WAN_IF" -p tcp --dport ${app_port} -j RETURN
+  -i "$WAN_IF" -p tcp --dport 5000 -j RETURN
 
 iptables -A DOCKER-USER \
   -i "$WAN_IF" -j DROP
